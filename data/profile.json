@@ -9,13 +9,13 @@
     "hardSkills": [
       { "name": "HTML", "logo": "data/imgs/html.png" },
       { "name": "CSS", "logo": "data/imgs/css.png" },
-      { "name": "JavaScript", "logo": "data/imgs/javascript.png" },
-      { "name": "Bootstrap", "logo": "data/imgs/bootstrap.png" },
+      { "name": "JavaScript", "logo": "data/imgs/js.png" },
+      { "name": "Bootstrap", "logo": "data/imgs/Bootstrap.svg" },
       { "name": "PHP", "logo": "data/imgs/php.png" },
-      { "name": "WordPress", "logo": "data/imgs/wordpress.png" },
-      { "name": "Photoshop", "logo": "data/imgs/photoshop.png" },
-      { "name": "Illustrator", "logo": "data/imgs/illustrator.png" },
-      { "name": "Figma", "logo": "data/imgs/figma.png" }
+      { "name": "WordPress", "logo": "data/imgs/Wordpress.svg" },
+      { "name": "Photoshop", "logo": "data/imgs/photoshop.svg" },
+      { "name": "Illustrator", "logo": "data/imgs/Illustrator.svg" },
+      { "name": "Figma", "logo": "data/imgs/Figma-Dark.svg" }
     ],
     "softSkills": [
       "Criatividade",
