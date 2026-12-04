@@ -15,7 +15,7 @@
       { "name": "WordPress", "logo": "data/imgs/wordpress.png" },
       { "name": "Photoshop", "logo": "data/imgs/photoshop.png" },
       { "name": "Illustrator", "logo": "data/imgs/illustrator.png" },
-      { "name": "Figma", "logo": "data/imgs/figma.png" },
+      { "name": "Figma", "logo": "data/imgs/figma.png" }
     ],
     "softSkills": [
       "Criatividade",
