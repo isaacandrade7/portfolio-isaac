@@ -1,42 +1,64 @@
 {
-  "info": {
-    "name": "Isaac Andrade",
-    "job": "Fotógrafo e Desenvolvedor Web",
-    "location": "Fortaleza, CE",
-    "photo": "assets/img/isaac.jpg",
-    "email": "seu@email.com",
-    "phone": "(85) 00000-0000"
-  },
+  "name": "Isaac Andrade",
+  "photo": "https://github.com/isaacandrade7.png",
+  "job": "Fotógrafo e Desenvolvedor Web",
+  "location": "Fortaleza - CE",
+  "phone": "(85) 98503-2615",
+  "email": "isaac.aero07@gmail.com",
   "skills": {
-    "hardSkills": ["HTML", "CSS", "Bootstrap", "JavaScript", "PHP", "WordPress", "Photoshop", "Illustrator", "Figma", "CorelDraw"],
-    "softSkills": ["Criatividade", "Olhar visual", "Comunicação com clientes"]
+    "hardSkills": [
+      { "name": "HTML", "logo": "data/imgs/html.png" },
+      { "name": "CSS", "logo": "data/imgs/css.png" },
+      { "name": "JavaScript", "logo": "data/imgs/javascript.png" },
+      { "name": "Bootstrap", "logo": "data/imgs/bootstrap.png" },
+      { "name": "PHP", "logo": "data/imgs/php.png" },
+      { "name": "WordPress", "logo": "data/imgs/wordpress.png" },
+      { "name": "Photoshop", "logo": "data/imgs/photoshop.png" },
+      { "name": "Illustrator", "logo": "data/imgs/illustrator.png" },
+      { "name": "Figma", "logo": "data/imgs/figma.png" },
+    ],
+    "softSkills": [
+      "Criatividade",
+      "Olhar visual",
+      "Comunicação com clientes",
+      "Organização"
+    ]
   },
-  "languages": ["Português - Nativo", "Inglês - (preencha)"],
+  "languages": [
+    "Português BR"
+  ],
   "portfolio": [
     {
-      "name": "Pokédex",
+      "name": "Pokédex - Desafio de Projeto DIO",
       "url": "https://github.com/isaacandrade7/pokedex-projeto-diome",
       "github": true
     },
     {
-      "name": "Meu Instagram (fotografia)",
-      "url": "https://instagram.com/seu_perfil",
-      "github": false
+      "name": "Site de homenagem ao meu pai",
+      "url": "https://github.com/isaacandrade7/mariano-artesanato",
+      "github": true
+    },
+    {
+      "name": "Site para agendamento - Clínica",
+      "url": "https://github.com/isaacandrade7/agendamento-clinica-projeto",
+      "github": true
     }
   ],
   "professionalExperience": [
     {
       "name": "Fotógrafo",
-      "period": "Atual",
-      "description": "Cobertura de eventos e edição de imagens."
+      "period": "5 anos de experiência",
+      "description": "Cobertura de eventos, tratamento e entrega de imagens para clientes."
     },
     {
-      "name": "Design gráfico e edição de mídia",
-      "period": "8 anos",
-      "description": "Criação de peças gráficas e edição para clientes."
+      "name": "Designer gráfico e editor de mídia",
+      "period": "8 anos de experiência",
+      "description": "Criação de peças gráficas e edição de mídia usando Photoshop, Illustrator e CorelDraw."
+    },
+    {
+      "name": "Estudante de Desenvolvimento Web / Anhanguera",
+      "period": "Em andamento",
+      "description": "Formação em desenvolvimento web, com projetos em HTML, CSS, JavaScript e PHP."
     }
-  ],
-  "education": [
-    { "name": "Desenvolvimento Web - Anhanguera", "period": "Em andamento" }
   ]
 }
