@@ -1,73 +1,34 @@
-
-function updateProfileInfo(profileData) {
-    const photo = document.getElementById('profile.photo')
-    photo.src = profileData.photo
-    photo.alt = profileData.name
-
-    const name = document.getElementById('profile.name')
-    name.innerText = profileData.name
-
-    const job = document.getElementById('profile.job')
-    job.innerText = profileData.job
-
-    const location = document.getElementById('profile.location')
-    location.innerText = profileData.location
-
-    const phone = document.getElementById('profile.phone')
-    phone.innerText = profileData.phone
-    phone.href = `tel:${profileData.phone}`
-
-    const email = document.getElementById('profile.email')
-    email.innerText = profileData.email
-    email.href = `mailto:${profileData.email}`
+async function fetchProfileData() {
+  const response = await fetch('./profile-data.json');
+  return await response.json();
 }
 
-function updateSoftSkills(profileData) {
-    const softSkills = document.getElementById('profile.skills.softSkills')
-    softSkills.innerHTML = profileData.skills.softSkills.map(skill => `<li>${skill}</li>`).join('')
+function updateProfileInfo(profile) {
+  document.getElementById('profile.name').innerText = profile.info.name;
+  document.getElementById('profile.job').innerText = profile.info.job;
+  document.getElementById('profile.location').innerText = profile.info.location;
+  document.getElementById('profile.photo').src = profile.info.photo;
 }
 
-function updateHardSkills(profileData) {
-    const hardSkills = document.getElementById('profile.skills.hardSkills')
-    hardSkills.innerHTML = profileData.skills.hardSkills.map(skill => `<li><img src="${skill.logo}" alt="${skill.name}" title="${skill.name}"></li>`).join('')
-}
-
-function updateLanguages(profileData) {
-    const languages = document.getElementById('profile.languages')
-    languages.innerHTML = profileData.languages.map(language => `<li>${language}</li>`).join('')
-}
-
-function updatePortfolio(profileData) {
-    const portfolio = document.getElementById('profile.portfolio')
-    portfolio.innerHTML = profileData.portfolio.map(project => {
-        return `
-            <li>
-                <h3 ${project.github ? 'class="github"' : ''}>${project.name}</h3>
-                <a href="${project.url}" target="_blank">${project.url}</a>
-            </li>
-        `
-    }).join('')
-}
-
-function updateProfessionalExperience(profileData) {
-    const professionalExperience = document.getElementById('profile.professionalExperience')
-    professionalExperience.innerHTML = profileData.professionalExperience.map(experience => {
-        return `
-            <li>
-                <h3 class="title">${experience.name}</h3>
-                <p class="period">${experience.period}</p>
-                <p>${experience.description}</p>
-            </li>
-        `
-    }).join('')
+function updateList(id, items, render) {
+  document.getElementById(id).innerHTML = items.map(render).join('');
 }
 
 (async () => {
-    const profileData = await fetchProfileData()
-    updateProfileInfo(profileData)
-    updateSoftSkills(profileData)
-    updateHardSkills(profileData)
-    updateLanguages(profileData)
-    updatePortfolio(profileData)
-    updateProfessionalExperience(profileData)
-})()
+  const profile = await fetchProfileData();
+  updateProfileInfo(profile);
+  updateList('profile.skills.hardSkills', profile.skills.hardSkills, s => `<li>${s}</li>`);
+  updateList('profile.skills.softSkills', profile.skills.softSkills, s => `<li>${s}</li>`);
+  updateList('profile.languages', profile.languages, l => `<li>${l}</li>`);
+  updateList('profile.portfolio', profile.portfolio, p => `
+    <li>
+      <h3 class="${p.github ? 'github' : ''}">${p.name}</h3>
+      <a href="${p.url}" target="_blank" rel="noopener">${p.url}</a>
+    </li>`);
+  updateList('profile.professionalExperience', profile.professionalExperience, e => `
+    <li>
+      <h3>${e.name}</h3>
+      <span>${e.period}</span>
+      <p>${e.description}</p>
+    </li>`);
+})();
